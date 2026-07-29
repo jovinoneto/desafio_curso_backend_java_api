@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>br.com.usatec</groupId>
-	<artifactId>just-java-api</artifactId>
+	<artifactId>course-api</artifactId>
 	<version>0.0.1</version>
-	<name>just-java-api</name>
+	<name>course-api</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>17</java.version>
+		<java.version>21</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -38,14 +38,16 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
+			<version>3.2.1</version>
 			<scope>runtime</scope>
 			<optional>true</optional>
 		</dependency>
+
 		<dependency>
-    	<groupId>org.projectlombok</groupId>
-    	<artifactId>lombok</artifactId>
-    	<version>1.18.32</version>
-    	<scope>provided</scope>
+    		<groupId>org.projectlombok</groupId>
+    		<artifactId>lombok</artifactId>
+    		<version>1.18.38</version>
+    		<scope>provided</scope>
 		</dependency>
 
 		<dependency>
@@ -60,8 +62,19 @@
 		</dependency>
 
 		<dependency> 
-    	<groupId>org.springframework.boot</groupId> 
-    	<artifactId>spring-boot-starter-validation</artifactId> 
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.auth0</groupId>
+			<artifactId>java-jwt</artifactId>
+			<version>4.4.0</version>
 		</dependency>
 
 		<dependency>
@@ -86,7 +99,18 @@
 					</excludes>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>21</source>
+					<target>21</target>
+					<!-- Remova a linha abaixo se ela existir: -->
+					<!-- <compilerArgs><arg>-enable-preview</arg></compilerArgs> -->
+				</configuration>
+			</plugin>
 		</plugins>
+
 	</build>
 
 </project>
