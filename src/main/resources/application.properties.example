@@ -4,14 +4,14 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgresPlusDialec
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 
-spring.datasource.url=jdbc:postgresql://localhost:5432/db_course
-spring.datasource.username=admin
-spring.datasource.password=admin
+spring.datasource.url=jdbc:postgresql://localhost:5432/your_database
+spring.datasource.username=user_base
+spring.datasource.password=password_base
 
 spring.jpa.hibernate.ddl-auto=update
 /*spring.jpa.hibernate.ddl-auto=create-drop*/
 
-security.token.secret=7JavaUsa_123@$#n
+security.token.secret=secret-key
 
-support.email=suporte@usatec.com.br
-support.password=Super@19
+support.email=support@email.com.br
+support.password=password_support
