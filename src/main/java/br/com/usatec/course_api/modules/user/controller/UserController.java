@@ -9,6 +9,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
 import java.util.UUID;
@@ -16,11 +19,16 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
+@Tag(name = "User", description = "Endpoints for user management")
 public class UserController {
 
 	private final UserService userService;
 
 	@PostMapping
+	@Operation(summary = "Create user", responses = {
+		@ApiResponse(responseCode = "201", description = "User created"),
+		@ApiResponse(responseCode = "400", description = "Bad request")
+	})
 	public ResponseEntity<UserResponseDTO> create(@Valid @RequestBody UserRequestDTO request) {
 		UserResponseDTO response = userService.create(request);
 
@@ -28,6 +36,11 @@ public class UserController {
 	}
 
 	@PutMapping("/me")
+	@Operation(summary = "Update own user data", responses = {
+		@ApiResponse(responseCode = "200", description = "User updated"),
+		@ApiResponse(responseCode = "400", description = "Bad request"),
+		@ApiResponse(responseCode = "404", description = "Not found")
+	})
 	public ResponseEntity<UserResponseDTO> updateMe(@Valid @CurrentUser User user, @RequestBody UserUpdateMeRequestDTO request) {
 		UserResponseDTO response = userService.updateMe(user.getId(), request);
 
@@ -36,6 +49,11 @@ public class UserController {
 
 	@PutMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
+	@Operation(summary = "Update user by id", responses = {
+		@ApiResponse(responseCode = "200", description = "User updated"),
+		@ApiResponse(responseCode = "400", description = "Bad request"),
+		@ApiResponse(responseCode = "404", description = "Not found")
+	})
 	public ResponseEntity<UserResponseDTO> update(@Valid @PathVariable UUID id, @RequestBody UserUpdateRequestDTO request) {
 		UserResponseDTO response = userService.update(id, request);
 
@@ -44,6 +62,11 @@ public class UserController {
 
 	@DeleteMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
+	@Operation(summary = "Delete user", responses = {
+		@ApiResponse(responseCode = "204", description = "User deleted"),
+		@ApiResponse(responseCode = "400", description = "Bad request"),
+		@ApiResponse(responseCode = "404", description = "Not found")
+	})
 	public ResponseEntity<Void> delete(@Valid @PathVariable UUID id) {
 		userService.delete(id);
 
@@ -52,6 +75,10 @@ public class UserController {
 
 	@GetMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
+	@Operation(summary = "Get user by id", responses = {
+		@ApiResponse(responseCode = "200", description = "User found"),
+		@ApiResponse(responseCode = "404", description = "Not found")
+	})
 	public ResponseEntity<UserResponseDTO> getById(@PathVariable UUID id) {
 		UserResponseDTO response = userService.findById(id);
 
@@ -59,6 +86,9 @@ public class UserController {
 	}
 
 	@GetMapping
+	@Operation(summary = "List users", responses = {
+		@ApiResponse(responseCode = "200", description = "List of users returned")
+	})
 	public ResponseEntity<List<UserResponseDTO>> getUsers() {
 		List<UserResponseDTO> response = userService.listAll();
 
@@ -66,6 +96,10 @@ public class UserController {
 	}
 
 	@GetMapping("/me")
+	@Operation(summary = "Get current user", responses = {
+		@ApiResponse(responseCode = "200", description = "Current user returned"),
+		@ApiResponse(responseCode = "404", description = "Not found")
+	})
 	public ResponseEntity<UserResponseDTO> getMe(@CurrentUser User user) {
 		UserResponseDTO response = userService.findById(user.getId());
 
@@ -73,6 +107,9 @@ public class UserController {
 	}
 
 	@GetMapping("/filter")
+	@Operation(summary = "Filter users", responses = {
+		@ApiResponse(responseCode = "200", description = "Filtered users returned")
+	})
 	public ResponseEntity<List<UserResponseDTO>> search(UserFilterDTO filter) {
 		List<UserResponseDTO> response = userService.search(filter);
 
@@ -81,6 +118,9 @@ public class UserController {
 
 	@GetMapping("/teachers")
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
+	@Operation(summary = "List teachers", responses = {
+		@ApiResponse(responseCode = "200", description = "List of teachers returned")
+	})
 	public ResponseEntity<List<UserResponseDTO>> getTeachers() {
 		List<UserResponseDTO> response = userService.listTeachers();
 
