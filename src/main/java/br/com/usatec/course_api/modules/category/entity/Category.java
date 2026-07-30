@@ -38,23 +38,17 @@ public class Category {
   @Column(name = "updated_at")
   private LocalDateTime updatedAt;
 
-  //construtor público para criação
+  // construtor público para criação
   public Category(String name) {
-    this.name = name;
+    setName(name);
   }
 
-  //metodo para atualizar categoria
-  public void update(String newName) {
-    this.name = newName;
+  public void updateName(String name) {
+    setName(name);
   }
 
-  //padronização automática antes de salvar ou atualizar no banco
-  @PrePersist
-  @PreUpdate
-  private void normalize() {
-    if (this.name != null) {
-      this.name = this.name.trim().toUpperCase();
-    }
+  private void setName(String name) {
+    this.name = name == null ? null : name.trim().toUpperCase();
   }
 }
 
