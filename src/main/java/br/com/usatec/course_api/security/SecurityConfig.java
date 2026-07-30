@@ -41,7 +41,7 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.POST, "/auth/logout").authenticated() // Logout exige autenticação, pois precisa do token para invalidar
 
 						// 2. Swagger/Documentação (se usar) costuma ser público
-						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**").permitAll()
+						.requestMatchers(PERMIT_ALL_LIST).permitAll()
 
 						// 3. Qualquer outra requisição exige autenticação
 						.anyRequest().authenticated()
@@ -49,4 +49,9 @@ public class SecurityConfig {
 				.addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class) // filtro de JWT futuramente
 				.build();
 	}
+
+	private static  final String[] PERMIT_ALL_LIST = {
+			"/swagger-ui/**",
+			"/v3/api-docs/**",
+	};
 }

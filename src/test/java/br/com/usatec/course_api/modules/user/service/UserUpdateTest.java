@@ -136,7 +136,7 @@ public class UserUpdateTest {
 				() -> userService.update(userId, request));
 
 		assertThat(exception.getErrorCode())
-				.isEqualTo("The support user's email cannot be changed.");
+				.isEqualTo("user.support.cannot.be.changed");
 	}
 
 	@Test
@@ -165,6 +165,6 @@ public class UserUpdateTest {
 				() -> userService.update(userId, request));
 
 		assertThat(exception.getErrorCode())
-				.isEqualTo("The support user's cannot be changed.");
+				.isEqualTo("user.support.cannot.be.changed");
 	}
 }

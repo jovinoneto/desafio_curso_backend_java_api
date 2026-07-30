@@ -42,7 +42,7 @@ public class CategoryService {
       validateCategoryName(id, request.name());
     }
 
-    category.update(request.name());
+    category.updateName(request.name());
 
     return  CategoryResponseDTO.fromEntity(category);
   }
