@@ -1,6 +1,5 @@
 package br.com.usatec.course_api.modules.user.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -26,7 +25,6 @@ public record UserRequestDTO(
 		)
 		String email,
 
-		@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 		@NotBlank(message = "{field.required}")
 		@Size(min = 6, message = "{user.password.size}")
 		@Schema(

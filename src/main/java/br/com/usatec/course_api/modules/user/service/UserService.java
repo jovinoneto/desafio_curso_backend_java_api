@@ -59,8 +59,7 @@ public class UserService {
 		validateEmail(id, request.email());
 		validateSystemUser(entityUser, request);
 
-		UserRole role = UserRole.fromStringOrInt(request.role());
-		entityUser.update(request.name(), request.email(), role);
+		entityUser.update(request.name(), request.email(), request.role());
 
 		return UserResponseDTO.fromEntity(entityUser);
 	}
@@ -138,13 +137,11 @@ public class UserService {
 			return;
 		}
 
-		UserRole newRole = UserRole.fromStringOrInt(request.role());
-
 		if(!user.getEmail().equalsIgnoreCase(request.email())) {
 			throw new UserSupportCannotBeChangedException();
 		}
 
-		if(user.getRole() != newRole) {
+		if(user.getRole() != request.role()) {
 			throw new UserSupportCannotBeChangedException();
 		}
 	}

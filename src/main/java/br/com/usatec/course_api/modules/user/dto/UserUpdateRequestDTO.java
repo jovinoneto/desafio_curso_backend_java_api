@@ -4,6 +4,7 @@ import br.com.usatec.course_api.modules.user.enums.UserRole;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record UserUpdateRequestDTO(
@@ -26,7 +27,7 @@ public record UserUpdateRequestDTO(
 		)
 		String email,
 
-		@NotBlank(message = "{field.requerid}")
+		@NotNull(message = "{field.requerid}")
 		@Schema(
 				description = "User role/permission level",
 				example = "STUDENT"

@@ -4,7 +4,7 @@ import br.com.usatec.course_api.exceptions.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
-@ResponseStatus(HttpStatus.BAD_REQUEST)
+@ResponseStatus(HttpStatus.CONFLICT)
 public class UserAdminCannotBeDeletedException extends BusinessException {
 	public UserAdminCannotBeDeletedException() {
 		super("user.admin.cannot.be.deleted");

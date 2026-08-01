@@ -41,7 +41,7 @@ public class UserController {
 		@ApiResponse(responseCode = "400", description = "Bad request"),
 		@ApiResponse(responseCode = "404", description = "Not found")
 	})
-	public ResponseEntity<UserResponseDTO> updateMe(@Valid @CurrentUser User user, @RequestBody UserUpdateMeRequestDTO request) {
+	public ResponseEntity<UserResponseDTO> updateMe(@Valid @RequestBody UserUpdateMeRequestDTO request, @CurrentUser User user) {
 		UserResponseDTO response = userService.updateMe(user.getId(), request);
 
 		return ResponseEntity.ok(response);
@@ -54,7 +54,7 @@ public class UserController {
 		@ApiResponse(responseCode = "400", description = "Bad request"),
 		@ApiResponse(responseCode = "404", description = "Not found")
 	})
-	public ResponseEntity<UserResponseDTO> update(@Valid @PathVariable UUID id, @RequestBody UserUpdateRequestDTO request) {
+	public ResponseEntity<UserResponseDTO> update(@Valid @RequestBody UserUpdateRequestDTO request, @PathVariable UUID id) {
 		UserResponseDTO response = userService.update(id, request);
 
 		return ResponseEntity.ok(response);
@@ -107,6 +107,7 @@ public class UserController {
 	}
 
 	@GetMapping("/filter")
+	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
 	@Operation(summary = "Filter users", responses = {
 		@ApiResponse(responseCode = "200", description = "Filtered users returned")
 	})
