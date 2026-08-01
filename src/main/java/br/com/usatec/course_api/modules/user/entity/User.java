@@ -47,27 +47,27 @@ public class User {
 
 	//construtor para criação via Service
 	public User(String name, String email, String password, UserRole role) {
-		this.name = name;
+		setName(name);
 		this.email = email;
 		this.password = password;
 		this.role = (role == null) ? UserRole.USER : role;
 	}
 
-	public void markAsSystemUser() {
-		this.systemUser = true;
-	}
-
-	//método para atualizar usuário logado
+	//metodo para atualizar usuario logado
 	public void updateMe(String newName, String newEmail) {
-		if( newName != null && !newName.isBlank()) {this.name = newName;}
-		if( newEmail != null && !newEmail.isBlank()) {this.email = newEmail;}
+		if( newName != null && !newName.isBlank()) {
+			setName(newName);
+		}
+		if( newEmail != null && !newEmail.isBlank()) {
+			this.email = newEmail;
+		}
 		this.updatedAt = LocalDateTime.now();
 	}
 
-	//método para atualizar usuário
+	//metodo para atualizar usuario
 	public void update(String newName, String newEmail, UserRole newRole) {
 		if (newName != null && !newName.isBlank()) {
-			this.name = newName.trim();
+			setName(newName);
 		}
 		if (newEmail != null && !newEmail.isBlank()) {
 			this.email = newEmail.trim();
@@ -78,6 +78,15 @@ public class User {
 		this.updatedAt = LocalDateTime.now();
 	}
 
+	// salva o nome normalizado
+	private void setName(String name) {
+		this.name = name == null ? null : name.trim().toUpperCase();
+	}
+
+	public void markAsSystemUser() {
+		this.systemUser = true;
+	}
+
 	public boolean isAdmin() {
 		return this.role == UserRole.ADMINISTRATOR;
 	}
@@ -86,17 +95,10 @@ public class User {
 		return !isAdmin();
 	}
 
-	//método para trocar senha
+	//metodo para troca de senha
 	public void updatePassword(String encryptedPassword) {
 		this.password = encryptedPassword;
 	}
 
-	//padronização automática antes de salvar ou atualizar no banco
-	@PrePersist
-	@PreUpdate
-	private void normalize() {
-		if (this.name != null) {
-			this.name = this.name.trim().toUpperCase();
-		}
-	}
+
 }
