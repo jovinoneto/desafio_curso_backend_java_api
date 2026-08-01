@@ -38,7 +38,7 @@ public class Category {
   @Column(name = "updated_at")
   private LocalDateTime updatedAt;
 
-  // construtor público para criação
+  // construtor público para criação e atualização
   public Category(String name) {
     setName(name);
   }
