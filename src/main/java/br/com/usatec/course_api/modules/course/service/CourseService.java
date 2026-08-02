@@ -41,7 +41,7 @@ public class CourseService {
         User userEntity = findTeacher(request.userId());
 
         Course course = new Course(request.name(), categoryEntity, userEntity);
-        Course savedCourse = courseRepository.save(course);
+        Course savedCourse = courseRepository.saveAndFlush(course);
 
         return responseDTO(savedCourse);
     }
@@ -102,9 +102,13 @@ public class CourseService {
             throw new BusinessException("At least one of the parameters 'name' or 'category' must be provided and not blank.");
         }
 
-        List<Course> courses = this.courseRepository.findByNameContainingIgnoreCaseAndCategoryNameContainingIgnoreCase(name, category);
+        name = (name == null) ? "" : name.trim();
+        category = (category == null || category.isBlank()) ? null : category.trim();
 
-        return courses.stream().map(this::responseDTO).toList();
+        return courseRepository.search(name, category)
+                .stream()
+                .map(this::responseDTO)
+                .toList();
     }
 
     @Transactional(readOnly = true)

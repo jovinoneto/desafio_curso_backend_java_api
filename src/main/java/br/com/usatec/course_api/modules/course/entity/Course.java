@@ -45,41 +45,30 @@ public class Course {
 
   //construtor expressivo
   public Course(String name, Category category, User user) {
-    this.name = name;
+    setName(name);
     this.category = category;
     this.user = user;
-    this.active = false; //reforça regra de negócio
+    this.active = false;
   }
 
   public void update(String newName, Category newCategory, User newTeacher) {
-    // Se o novo nome não for nulo nem estiver vazio, atualiza
     if (newName != null && !newName.isBlank()) {
-      this.name = newName;
+      setName(newName);
     }
-
-    // Se a nova categoria foi informada, atualiza
     if (newCategory != null) {
       this.category = newCategory;
     }
-
-    // Se o novo professor foi informado, atualiza
     if (newTeacher != null) {
       this.user = newTeacher;
     }
   }
 
+  private void setName(String name) {
+    this.name = name == null ? null : name.trim().toUpperCase();
+  }
+
   public boolean isDeleted() {
     return !active;
   }
-
-  @PrePersist
-  @PreUpdate
-  private void normalize() {
-    if (this.name != null) {
-      this.name = this.name.trim().toUpperCase();
-    }
-  }
-
-
 
 }

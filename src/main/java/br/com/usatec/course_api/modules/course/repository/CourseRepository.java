@@ -24,4 +24,12 @@ public interface CourseRepository extends JpaRepository<Course, UUID> {
          AND (:active IS NULL OR c.active = :active)
        """)
     List<Course> findByFilter(@Param("name") String name, @Param("active") Boolean active);
+
+    @Query("""
+    SELECT c
+    FROM Course c
+    WHERE (:name IS NULL OR LOWER(c.name) LIKE LOWER(CONCAT('%', :name, '%')))
+      AND (:category IS NULL OR LOWER(c.category.name) LIKE LOWER(CONCAT('%', :category, '%')))
+    """)
+    List<Course> search(@Param("name") String name, @Param("category") String category);
 }

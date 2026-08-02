@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.util.UUID;
 
-@ResponseStatus(HttpStatus.BAD_REQUEST)
+@ResponseStatus(HttpStatus.CONFLICT)
 public class UserIsNotTeacherException extends BusinessException {
 	public UserIsNotTeacherException(UUID id) {
 		super("field.user.is.not.teacher", null, new Object[] { id });

@@ -55,10 +55,10 @@ public class User {
 
 	//metodo para atualizar usuario logado
 	public void updateMe(String newName, String newEmail) {
-		if( newName != null && !newName.isBlank()) {
+		if(newName != null && !newName.isBlank()) {
 			setName(newName);
 		}
-		if( newEmail != null && !newEmail.isBlank()) {
+		if(newEmail != null && !newEmail.isBlank()) {
 			this.email = newEmail;
 		}
 		this.updatedAt = LocalDateTime.now();
