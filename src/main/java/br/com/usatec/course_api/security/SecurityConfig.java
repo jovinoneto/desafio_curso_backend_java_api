@@ -51,7 +51,8 @@ public class SecurityConfig {
 	}
 
 	private static  final String[] PERMIT_ALL_LIST = {
-			"/swagger-ui/**",
 			"/v3/api-docs/**",
+			"/swagger-ui/**",
+			"/swagger-ui.html"
 	};
 }

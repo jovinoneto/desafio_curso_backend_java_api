@@ -39,19 +39,19 @@ public class CourseCreateTest {
 	void shouldCreateCourseWithExistingCategory() {
 		UUID categoryId = UUID.randomUUID();
 
-		Category category = mock(Category.class);
+		Category category = new Category("desktop");
 
 		CourseRequestDTO request = new CourseRequestDTO("java", categoryId, null);
 
 		Course save = new Course(request.name(), category, null);
 
 		when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
-		when(courseRepository.save(any(Course.class))).thenReturn(save);
+		when(courseRepository.saveAndFlush(any(Course.class))).thenReturn(save);
 
-		CourseResponseDTO result = courseService.create(request);
+		CourseResponseDTO result = courseService.create(request); //erro ao salvar
 
 		assertThat(result).isNotNull();
-		verify(courseRepository, times(1)).save(any(Course.class));
+		verify(courseRepository, times(1)).saveAndFlush(any(Course.class));
 	}
 
 	@Test

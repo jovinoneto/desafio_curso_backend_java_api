@@ -55,11 +55,11 @@ public class UserUpdateTest {
 
 		UserResponseDTO response = userService.update(userId, request);
 
-		assertThat(oldUser.getName()).isEqualTo("New User");
+		assertThat(oldUser.getName()).isEqualTo("NEW USER");
 		assertThat(oldUser.getEmail()).isEqualTo("user@email.com");
 		assertThat(oldUser.getRole()).isEqualTo(UserRole.ADMINISTRATOR);
 
-		assertThat(response.name()).isEqualTo("New User");
+		assertThat(response.name()).isEqualTo("NEW USER");
 		assertThat(response.email()).isEqualTo("user@email.com");
 		assertThat(response.role()).isEqualTo(UserRole.ADMINISTRATOR);
 

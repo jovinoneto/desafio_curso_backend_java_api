@@ -82,11 +82,11 @@ public class CourseUpdateTest {
 
 		CourseResponseDTO response = courseService.update(courseId, request);
 
-		assertThat(course.getName()).isEqualTo("New Name");
+		assertThat(course.getName()).isEqualTo("NEW NAME");
 		assertThat(course.getCategory()).isEqualTo(newCategory);
 		assertThat(course.getUser()).isEqualTo(newTeacher);
 
-		assertThat(response.name()).isEqualTo("New Name");
+		assertThat(response.name()).isEqualTo("NEW NAME");
 	}
 
 	@Test
@@ -139,7 +139,7 @@ public class CourseUpdateTest {
 
 		courseService.update(courseId, request);
 
-		assertThat(course.getName()).isEqualTo("New Name");
+		assertThat(course.getName()).isEqualTo("NEW NAME");
 		assertThat(course.getCategory()).isEqualTo(newCategory);
 		assertThat(course.getUser()).isEqualTo(user);
 
@@ -191,7 +191,7 @@ public class CourseUpdateTest {
 
 		courseService.update(courseId, request);
 
-		assertThat(course.getName()).isEqualTo("New Name");
+		assertThat(course.getName()).isEqualTo("NEW NAME");
 		assertThat(course.getUser()).isEqualTo(user);
 
 		verify(courseRepository).findById(courseId);

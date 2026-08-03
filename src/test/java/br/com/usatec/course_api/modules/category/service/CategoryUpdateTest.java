@@ -59,8 +59,8 @@ public class CategoryUpdateTest {
 
 		CategoryResponseDTO response = categoryService.update(categoryId, request);
 
-		assertThat(response.name()).isEqualTo("New Category Name");
-		assertThat(oldCategory.getName()).isEqualTo("New Category Name");
+		assertThat(response.name()).isEqualTo("NEW CATEGORY NAME");
+		assertThat(oldCategory.getName()).isEqualTo("NEW CATEGORY NAME");
 
 		verify(categoryRepository).findById(categoryId);
 		verify(categoryRepository).existsByNameIgnoreCaseAndIdNot(request.name(), categoryId);
