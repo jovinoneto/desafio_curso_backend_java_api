@@ -14,14 +14,14 @@ public class OpenApiConfig {
 	public OpenAPI customOpenAPI() {
 		return new OpenAPI()
 				.info(new Info()
-						.title("Minha API de Estudos")
+						.title("Desafio Curso Backend Java API")
 						.version("1.0")
 						.description("API de gerenciamento de cursos, categorias e usuários. Fornece endpoints para autenticação, " +
 								"criação e gerenciamento de cursos, categorias, e usuários com diferentes níveis de permissão.")
 						.contact(new Contact()
 								.name("Suporte Técnico")
-								.email("support@minhapideestudos.com")
-								.url("https://minhapideestudos.com"))
+								.email("support@usatec.com.br")
+								.url("https://www.usatec.com.br"))
 						.license(new License()
 								.name("MIT License")
 								.url("https://opensource.org/licenses/MIT")));
