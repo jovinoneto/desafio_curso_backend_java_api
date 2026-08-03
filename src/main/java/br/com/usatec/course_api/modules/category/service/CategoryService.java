@@ -56,7 +56,6 @@ public class CategoryService {
       throw new CategoryInUseException();
     }
 
-    //deleta diretamente pelo ID
     categoryRepository.deleteById(id);
   }
 
